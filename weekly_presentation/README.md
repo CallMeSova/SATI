@@ -3,11 +3,11 @@
 ## เปิดอะไรก่อน
 | ไฟล์/โฟลเดอร์ | คืออะไร |
 |---|---|
-| `SATI_weekly_slides_v2.pptx` | **สไลด์นำเสนอฉบับล่าสุด 19 หน้า** (เนื้อหานำเสนอหลัก 17 หน้า + ภาคผนวกเก็บไว้อ่าน 2 หน้า: ค่าชี้วัด F1/Precision/Recall และศัพท์สถิติ 10 คำ) *(บันทึกเป็น `_v2` เพราะ `SATI_weekly_slides.pptx` เปิดค้างอยู่ใน PowerPoint)* |
-| `preview/` | ภาพ PNG ของแต่ละสไลด์ครบ 19 หน้า (ดูเร็วโดยไม่ต้องเปิด PowerPoint) |
-| `charts/` | กราฟ 12 รูปที่ใช้ในสไลด์ (รวม `07b_v1_vs_v2_concat.png`, `08b_v1_vs_v2_models.png`, `06b_fold_results.png`, `11_metrics_example.png`) |
+| `SATI_weekly_slides.pptx` | **สไลด์นำเสนอฉบับล่าสุด 24 หน้า** (นำเสนอหลัก 17 หน้า + ภาคผนวกเก็บไว้อ่าน 7 หน้า: ค่าชี้วัด F1, ศัพท์สถิติ 10 คำ, ฟีเจอร์ทั้งหมด TF-IDF+25 ตัว, โครงสร้าง `run_sati_cv.py` / `run_sati_extra.py`, คอลัมน์นอกเหนือ 25 Handcrafted, และเจาะลึก `split` / `source_type`) |
+| `preview/` | ภาพ PNG ของแต่ละสไลด์ครบ 24 หน้า (ดูเร็วโดยไม่ต้องเปิด PowerPoint) |
+| `charts/` | กราฟและแผนภาพ 17 รูปที่ใช้ในสไลด์ (รวม `15_non_hf_columns.png`, `16_split_and_source_detail.png`) |
 | `build_slides.py` | สคริปต์สร้างกราฟและสไลด์จากผลจริงใน `results/` (ถ้ารันผลใหม่ สั่ง `python build_slides.py` เพื่ออัปเดตสไลด์) |
-| `reports/` | รายงานและคู่มืออ่านทบทวน 5 ฉบับ (`SATI_weekly_summary_dataset_readiness.md`, `SATI_report_proposal_followup.md`, `SATI_cv_results.md`, `5fold_explained.md`, `metrics_and_terms_guide.md`) |
+| `reports/` | รายงานและคู่มืออ่านทบทวน 6 ฉบับ (`SATI_weekly_summary_dataset_readiness.md`, `SATI_report_proposal_followup.md`, `SATI_cv_results.md`, `5fold_explained.md`, `metrics_and_terms_guide.md`, `features_and_scripts_guide.md`) |
 | `results/` | ผลดิบที่รันจริง: `cv_results_full/` (ตามหัวข้อ 1.4.2.5 ของ proposal), `cv_results_extra/` (วิเคราะห์ตามคอมเมนต์สอบ) และ `cv_results_v1/` (รันเทียบชุดข้อมูลเก่า v1 5,192 แถว) |
 | `dataset_docs/` | เอกสารและไฟล์ dataset v2.0 (README, guideline, changelog, review queue, ไฟล์ ml_ready) |
 | `scripts/` | สคริปต์ทั้งหมดที่ใช้ |

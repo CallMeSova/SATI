@@ -280,6 +280,288 @@ for i, (n, fm, ex, col) in enumerate(items):
     ax.text(.55, y - .22, ex, fontsize=13, fontweight="bold", color=NAVY)
 fig.tight_layout(); save(fig, "11_metrics_example.png")
 
+# ---------- 12) All Features (Context TF-IDF + 25 Handcrafted Content) ----------
+fig, ax = plt.subplots(figsize=(W, H)); ax.axis("off"); ax.set_xlim(0, 13.0); ax.set_ylim(0, 6.4)
+# Top banner: Context TF-IDF
+ax.add_patch(FancyBboxPatch((0.1, 5.15), 12.8, 1.15, boxstyle="round,pad=0.04", fc="#EEF2FF", ec=BLUE, lw=1.4))
+ax.add_patch(FancyBboxPatch((0.1, 5.15), 0.16, 1.15, boxstyle="square,pad=0", fc=BLUE, ec="none"))
+ax.text(0.42, 5.95, "1) ฝั่ง Context — TF-IDF คำภาษาไทย (6,858 ฟีเจอร์จริง | เพดาน 20,000 สำหรับ LR/SVM/NB, 3,000 สำหรับ RF/XGB)",
+        fontsize=11.3, fontweight="bold", color=BLUE, va="center")
+ax.text(0.42, 5.47, "จากคอลัมน์ text_masked → แปลง placeholder (<URL>→tokurl, <PHONE>→tokphone, <OTP>, <LINE_ID>, <ACCOUNT>, <EMAIL>, <NAME>, <NUMBER>)\n→ ตัดคำ PyThaiNLP (newmm) → TF-IDF 1–2 gram (min_df=2, sublinear_tf=True)  *fit ใหม่จาก train ทุก fold*",
+        fontsize=9.3, color=NAVY, va="center", linespacing=1.35)
+
+# Bottom 3 columns: 25 Handcrafted Content Features
+col_specs = [
+    ("2A) โครงสร้าง & สัดส่วน (7 ตัว)", BLUE, 0.1, 4.05, [
+        ("hf_01_char_len", "ความยาวข้อความ (ตัวอักษร)"),
+        ("hf_02_thai_ratio", "สัดส่วนอักษรภาษาไทย"),
+        ("hf_03_digit_count", "จำนวนตัวเลขทั้งหมด"),
+        ("hf_04_digit_ratio", "สัดส่วนตัวเลขต่อความยาว"),
+        ("hf_05_latin_ratio", "สัดส่วนอักษรภาษาอังกฤษ"),
+        ("hf_15_excl_count", "จำนวนเครื่องหมายตกใจ (!)"),
+        ("hf_16_quest_count", "จำนวนเครื่องหมายคำถาม (?)"),
+    ]),
+    ("2B) ช่องทาง & สิ่งต้องสงสัย (9 ตัว)", AMBER, 4.33, 4.15, [
+        ("hf_06_url_count", "จำนวน URL (ปกติ+หลบซ่อน)"),
+        ("hf_07_has_short_url", "มีลิงก์ย่อ bit.ly/lin.ee (0/1)"),
+        ("hf_08_has_obfuscated_url", "มีลิงก์เพี้ยน/เว้นวรรค (0/1)"),
+        ("hf_09_has_phone", "มีเบอร์โทรศัพท์ (0/1)"),
+        ("hf_10_has_line_id", "มี LINE ID / OA (0/1)"),
+        ("hf_11_has_email", "มีอีเมล (0/1)"),
+        ("hf_12_has_otp", "มีคำ/รหัส OTP (0/1)"),
+        ("hf_13_has_account", "มีเลขบัญชีธนาคาร (0/1)"),
+        ("hf_14_has_ussd", "มีรหัสกด *xxx# (0/1)"),
+    ]),
+    ("2C) คำสำคัญเชิงพฤติกรรม (9 ตัว)", GREEN, 8.66, 4.24, [
+        ("hf_17_kw_urgency", "เร่งด่วน (ด่วน, ทันที, รีบ, หมดเขต)"),
+        ("hf_18_kw_threat", "ข่มขู่ (ระงับ, อายัด, คดี, กฎหมาย)"),
+        ("hf_19_kw_action", "ชวนกด/ทำ (คลิก, แอดไลน์, ยืนยัน)"),
+        ("hf_20_kw_money", "การเงิน (บาท, โอน, ยอด, ชำระ)"),
+        ("hf_21_kw_reward", "ล่อรางวัล (ฟรี, โบนัส, แจก, คูปอง)"),
+        ("hf_22_kw_gambling", "พนัน (สล็อต, บาคาร่า, เครดิตฟรี, ufa)"),
+        ("hf_23_kw_loan_job", "กู้/งานเสริม (กู้, สินเชื่อ, ไม่เช็คบูโร)"),
+        ("hf_24_kw_bank_gov", "อ้างแบงก์/รัฐ (ธนาคาร, กฟภ, ตำรวจ)"),
+        ("hf_25_kw_vas_cred", "ดูดวง/ขอรหัส (บ./ขค, ดูดวง, pin)"),
+    ]),
+]
+for title, col, x0, cw, items in col_specs:
+    ax.add_patch(FancyBboxPatch((x0, 0.1), cw, 4.88, boxstyle="round,pad=0.04", fc=LIGHT, ec="#D8E0EC", lw=1.0))
+    ax.add_patch(FancyBboxPatch((x0, 4.48), cw, 0.5, boxstyle="round,pad=0.02", fc=col, ec="none"))
+    ax.text(x0 + 0.14, 4.73, title, fontsize=10.8, fontweight="bold", color="white", va="center")
+    step = 0.46 if len(items) == 9 else 0.56
+    start_y = 4.18 if len(items) == 9 else 4.12
+    for idx, (fname, desc) in enumerate(items):
+        yy = start_y - idx * step
+        ax.text(x0 + 0.12, yy, fname, fontsize=8.8, fontweight="bold", color=NAVY, va="center", family="DejaVu Sans Mono")
+        ax.text(x0 + 0.12, yy - 0.19, desc, fontsize=8.8, color="#475569", va="center")
+save(fig, "12_all_features.png")
+
+# ---------- 13) run_sati_cv.py architecture & methods ----------
+fig, ax = plt.subplots(figsize=(W, H)); ax.axis("off"); ax.set_xlim(0, 12.6); ax.set_ylim(0, 6.2)
+steps_cv = [
+    ("1) โหลด & เตรียมข้อความ", "main() [L131,157] + prep() [L58-61]", BLUE, 0.15, 3.35, 3.85, 2.7, [
+        "• อ่าน sati_dataset_ml_ready_v2.csv",
+        "• prep(text): แปลง <URL>→tokurl ฯลฯ",
+        "  กันตัวตัดคำฉีกแท็ก <...> ขาด",
+        "• ดึงรายชื่อคอลัมน์ 25 ฟีเจอร์:",
+        "  hf_cols = คอลัมน์ขึ้นต้น 'hf_'",
+        "• สร้าง real_mask (แยกข้อมูลจริง)",
+    ]),
+    ("2) แบ่ง 5-Fold กันรั่ว", "main() [L162-173]", BLUE, 4.35, 3.35, 3.85, 2.7, [
+        "• StratifiedGroupKFold(5, seed=42)",
+        "  แบ่งตาม group_id (1,407 กลุ่ม)",
+        "• assert ตรวจ train ∩ test = 0 กลุ่ม",
+        "• บันทึก fold_composition.csv",
+        "• เตรียมดัชนี hold-out (split=='train'",
+        "  → 'test' ข้อมูลจริง 291 แถว)",
+    ]),
+    ("3) สกัด & รวมฟีเจอร์ (ต่อ Fold)", "build_features() [L93-111]", GREEN, 8.55, 3.35, 3.9, 2.7, [
+        "• make_tfidf() [L68-73] +",
+        "  thai_tokenizer() (newmm) [L64-65]",
+        "  → fit เฉพาะ tr['text_prep'] เท่านั้น!",
+        "• ดึง tr/te[hf_cols] → np.log1p()",
+        "  → StandardScaler / MinMax(NB) บน tr",
+        "• hstack() ต่อเวกเตอร์ Context+Content",
+    ]),
+    ("4) ฝึก ทาย และวัดผล", "get_models() [L76-90] + metrics() [L114-116]", AMBER, 0.15, 0.12, 6.0, 2.6, [
+        "• get_models(): LR, MultinomialNB, LinearSVC, RandomForest, XGBoost",
+        "• ลูป 3 ชุด (tfidf / hf / combined) × 5 โมเดล × 5 fold [L178-190]",
+        "• clone(model).fit(Xtr, y[tr]).predict(Xte) → เก็บ oof (out-of-fold)",
+        "• metrics(): วัด Acc, Prec, Rec, F1 ทั้งแบบ all และ real_only",
+        "• ฝึกใหม่บน split=='train' แล้วทดสอบบน Hold-out test 291 แถว [L192-197]",
+    ]),
+    ("5) รวมผล & สร้างตารางสรุป", "main(--aggregate) [L135-155]", NAVY, 6.45, 0.12, 6.0, 2.6, [
+        "• รวมไฟล์ cv_fold_results_*.csv → หาค่าเฉลี่ย ± SD (cv_summary.csv)",
+        "• รวมผล Hold-out → holdout_test_results.csv (พร้อม TN, FP, FN, TP)",
+        "• หาโมเดล combined ที่ดีสุด (real_only) โหลด oof_*.npy มาสร้าง:",
+        "  - confusion_matrix_best_real_only.csv",
+        "  - per_source_best.csv (ความแม่นแยกตามแหล่งข้อมูล)",
+    ]),
+]
+for title, sub, col, x0, y0, bw, bh, lines in steps_cv:
+    ax.add_patch(FancyBboxPatch((x0, y0), bw, bh, boxstyle="round,pad=0.05", fc=LIGHT, ec=col, lw=1.3))
+    ax.add_patch(FancyBboxPatch((x0, y0 + bh - 0.66), bw, 0.66, boxstyle="round,pad=0.02", fc=col, ec="none"))
+    ax.text(x0 + 0.15, y0 + bh - 0.23, title, fontsize=11.3, fontweight="bold", color="white", va="center")
+    ax.text(x0 + 0.15, y0 + bh - 0.50, sub, fontsize=8.3, color="#E2E8F0", va="center", family="DejaVu Sans Mono")
+    for idx, ln in enumerate(lines):
+        ax.text(x0 + 0.14, y0 + bh - 0.92 - idx * 0.30, ln, fontsize=9.2, color=NAVY, va="center")
+# Clean arrows (strictly in white gaps, never crossing any box)
+for (x1, y1, x2, y2) in [(4.04, 4.7, 4.31, 4.7), (8.24, 4.7, 8.51, 4.7), (6.19, 1.42, 6.41, 1.42)]:
+    ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=2.0))
+ax.plot([10.5, 10.5, 3.15], [3.30, 3.04, 3.04], color=NAVY, lw=1.9)
+ax.annotate("", xy=(3.15, 2.76), xytext=(3.15, 3.05), arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=1.9))
+save(fig, "13_script_run_sati_cv.png")
+
+# ---------- 14) run_sati_extra.py architecture & comparison vs run_sati_cv.py ----------
+fig, ax = plt.subplots(figsize=(W, H)); ax.axis("off"); ax.set_xlim(0, 12.6); ax.set_ylim(0, 6.2)
+steps_ex = [
+    ("1) โหลด & ตัดคำล่วงหน้าครั้งเดียว", "import prep + word_tokenize [L28-37]", BLUE, 0.15, 3.35, 3.85, 2.7, [
+        "• นำเข้า prep() จาก run_sati_cv.py",
+        "• ตัดคำ PyThaiNLP newmm เก็บไว้ใน",
+        "  df['toks'] ครั้งเดียว (รัน 3 seed เร็วขึ้น)",
+        "• ดึง hf_cols = คอลัมน์ขึ้นต้น 'hf_'",
+        "• ใช้ ident = lambda x: x แทนการตัดคำซ้ำ",
+    ]),
+    ("2) สกัด & ต่อเวกเตอร์ (ต่อ Fold)", "tfidf() [L40-43] + feats() [L46-58]", GREEN, 4.35, 3.35, 3.85, 2.7, [
+        "• tfidf(kind): รับ tokens จาก df['toks']",
+        "  1–2 gram, min_df=2 (3k RF/XGB, 20k อื่น)",
+        "• feats(): fit TF-IDF เฉพาะ tr เท่านั้น",
+        "• ดึง tr/te[hf_cols] → log1p → Scale บน tr",
+        "• hstack() สร้าง 3 ชุด:",
+        "  context / content / both (ต่อเวกเตอร์)",
+    ]),
+    ("3) รันซ้ำ 3 Seeds + Probability", "MODELS [L61-67] + Loop [L70-90]", AMBER, 8.55, 3.35, 3.9, 2.7, [
+        "• Linear SVM ครอบ CalibratedClassifierCV",
+        "  เพื่อให้ออก predict_proba() ได้ทุกโมเดล!",
+        "• รัน 3 seeds (42, 7, 2024) × 5 folds",
+        "  = 15 รอบ/คู่ (วัด real_only เท่านั้น)",
+        "• เพิ่ม AUC และ Brier score ใน",
+        "  summary_real_only.csv",
+    ]),
+    ("4) วิเคราะห์เสริม 3 ส่วนตามคอมเมนต์สอบ", "Calibration [L92-109] | Error [L111-120] | Top Feat [L122-130]", NAVY, 0.15, 0.12, 6.75, 2.6, [
+        "• Calibration & 3 สี: เฉลี่ย OOF prob โมเดล both ดีสุด (XGBoost) ข้าม 3 seed",
+        "  → เทสเกณฑ์ 3 สี 6 ชุด (risk_levels.csv) + 10 ช่วง (calibration_bins.csv)",
+        "• Error Analysis: คัด 15 แถว FN/FP ที่พลาดมั่นใจสุด + แยกรายแหล่ง (per_source.csv)",
+        "• Top Features: ฝึก LR ทั้งชุด (both) ดึง lr.coef_[0] 15 คำ Normal + 15 คำ Scam",
+        "  → บันทึก top_features_lr.csv + meta.json (TF-IDF=6,858, HF=25)",
+    ]),
+    ("สรุปจุดต่าง: run_sati_cv vs run_sati_extra", "Comparison: when to use each script", RED, 7.2, 0.12, 5.25, 2.6, [
+        "• run_sati_cv.py: เช็กความนิ่งตาม proposal (1 seed)",
+        "  มี Hold-out test 291 แถว + LinearSVC แบบดิบ",
+        "• run_sati_extra.py: ตอบคอมเมนต์สอบ (3 seeds)",
+        "  ออก predict_proba ทุกตัว, มี AUC, Brier, เกณฑ์ 3 สี,",
+        "  ตัวอย่างทายผิด (FN/FP) และ Top Features",
+    ]),
+]
+for title, sub, col, x0, y0, bw, bh, lines in steps_ex:
+    ax.add_patch(FancyBboxPatch((x0, y0), bw, bh, boxstyle="round,pad=0.05", fc=LIGHT, ec=col, lw=1.3))
+    ax.add_patch(FancyBboxPatch((x0, y0 + bh - 0.66), bw, 0.66, boxstyle="round,pad=0.02", fc=col, ec="none"))
+    ax.text(x0 + 0.15, y0 + bh - 0.23, title, fontsize=10.8, fontweight="bold", color="white", va="center")
+    ax.text(x0 + 0.15, y0 + bh - 0.50, sub, fontsize=8.2, color="#E2E8F0", va="center", family="DejaVu Sans Mono")
+    for idx, ln in enumerate(lines):
+        ax.text(x0 + 0.13, y0 + bh - 0.92 - idx * 0.30, ln, fontsize=8.9, color=NAVY, va="center")
+for (x1, y1, x2, y2) in [(4.04, 4.7, 4.31, 4.7), (8.24, 4.7, 8.51, 4.7)]:
+    ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=2.0))
+ax.plot([10.5, 10.5, 3.5], [3.30, 3.04, 3.04], color=NAVY, lw=1.9)
+ax.annotate("", xy=(3.5, 2.76), xytext=(3.5, 3.05), arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=1.9))
+save(fig, "14_script_run_sati_extra.png")
+
+# ---------- 15) Non-handcrafted columns schema (8 in ml_ready_v2 + 7 extra in cleaned) ----------
+fig, ax = plt.subplots(figsize=(W, H)); ax.axis("off"); ax.set_xlim(0, 13.0); ax.set_ylim(0, 6.4)
+cols_x = [0.15, 2.10, 3.55, 8.25]
+hdrs = ["ชื่อคอลัมน์", "บทบาทใน ML", "ค่าที่รับได้ (ข้อมูลจริง v2.0)", "มีไว้ทำไม"]
+ax.add_patch(FancyBboxPatch((0.08, 5.75), 12.84, 0.52, boxstyle="round,pad=0.02", fc=NAVY, ec="none"))
+for xx, hh in zip(cols_x, hdrs):
+    ax.text(xx, 6.01, hh, fontsize=10.5, fontweight="bold", color="white", va="center")
+
+schema_rows = [
+    ("text_masked", "ฟีเจอร์ X", GREEN, "ข้อความแทนที่ PII ด้วยแท็ก (1,723 ค่าไม่ซ้ำ)", "นำไปตัดคำ PyThaiNLP + สร้าง TF-IDF (ฝั่ง Context)"),
+    ("label", "คำตอบ (y)", BLUE, "0 = normal (986),  1 = scam (1,233)", "เฉลยสำหรับสอนและวัดผลโมเดล (Scam = Positive)"),
+    ("split", "ห้ามเป็น X", RED, "train (1,711) | val (217) | test (291)", "กำหนดหน้าที่แต่ละแถว (ฝึก / ปรับจูน / สอบจริง)"),
+    ("group_id", "ห้ามเป็น X", RED, "GRP_xxxxxxxxxx (1,407 กลุ่ม)", "รวมข้อความคล้ายกันให้อยู่ฝั่งเดียวกัน กัน Leakage"),
+    ("source_type", "ห้ามเป็น X", RED, "public_github | research_curated | real_ocr | aug", "ระบุแหล่งที่มา ใช้แยกวัดผลเฉพาะแถวจริง (real_only)"),
+    ("label_status", "ห้ามเป็น X", RED, "auto_sourced | auto_augmented | needs_review (45)", "ติดตามสถานะการตรวจป้าย (45 แถวรอคนที่ 2 ตรวจ)"),
+    ("id", "ห้ามเป็น X", RED, "SMS_00001 – SMS_02219 (ไม่ซ้ำ)", "รหัสอ้างอิงรายแถว ใช้ตามรอย error และคิวตรวจซ้ำ"),
+    ("dataset_version", "ห้ามเป็น X", RED, "v2.0 (ทุกแถว)", "ระบุรุ่นชุดข้อมูล เพื่อให้การทดลองทำซ้ำได้ตรงกัน"),
+]
+for i, (cname, role, rcol, vals, why) in enumerate(schema_rows):
+    yy = 5.18 - i * 0.54
+    bg = LIGHT if i % 2 == 0 else "#FFFFFF"
+    ax.add_patch(FancyBboxPatch((0.08, yy - 0.22), 12.84, 0.48, boxstyle="round,pad=0.01", fc=bg, ec="#E2E8F0", lw=0.7))
+    ax.text(cols_x[0], yy + 0.02, cname, fontsize=9.1, fontweight="bold", color=NAVY, va="center", family="DejaVu Sans Mono")
+    ax.add_patch(FancyBboxPatch((cols_x[1] - 0.04, yy - 0.14), 1.28, 0.32, boxstyle="round,pad=0.02", fc=rcol, ec="none"))
+    ax.text(cols_x[1] + 0.60, yy + 0.02, role, fontsize=8.6, fontweight="bold", color="white", ha="center", va="center")
+    ax.text(cols_x[2], yy + 0.02, vals, fontsize=8.3, color="#334155", va="center")
+    ax.text(cols_x[3], yy + 0.02, why, fontsize=8.5, color=NAVY, va="center")
+
+# Bottom strip: 7 extra columns in sati_dataset_cleaned.csv only
+ax.add_patch(FancyBboxPatch((0.08, 0.12), 12.84, 0.92, boxstyle="round,pad=0.03", fc="#FFF7ED", ec=AMBER, lw=1.2))
+ax.add_patch(FancyBboxPatch((0.08, 0.12), 0.16, 0.92, boxstyle="square,pad=0", fc=AMBER, ec="none"))
+ax.text(0.40, 0.78, "อีก 7 คอลัมน์ที่มีเฉพาะในไฟล์เต็ม sati_dataset_cleaned.csv (40 คอลัมน์ — ตัดออกใน ml_ready_v2 และห้ามใช้เป็นฟีเจอร์ X):",
+        fontsize=9.6, fontweight="bold", color="#9A3412", va="center")
+ax.text(0.40, 0.38, "text (ข้อความอ่านง่ายลบ PII)  |  label_name (scam/normal)  |  category (15 หมวดย่อย — แยกคลาส 100% รั่วทันที!)  |  template_id (รหัสโครง v1)\nsource_ref (ชีต+แถวต้นฉบับใน xlsx)  |  reviewer (ผู้ตรวจป้าย)  |  evidence_ref (ไฟล์ภาพ/หลักฐานอ้างอิง)",
+        fontsize=8.7, color=NAVY, va="center", linespacing=1.35)
+save(fig, "15_non_hf_columns.png")
+
+# ---------- 16) Deep dive: split (train/val/test) & source_type ----------
+fig, ax = plt.subplots(figsize=(W, H)); ax.axis("off"); ax.set_xlim(0, 13.0); ax.set_ylim(0, 6.4)
+# Section 1 header: split
+ax.text(0.15, 6.12, "1) คอลัมน์ split — แบ่งหน้าที่ของข้อมูลเป็น 3 ชุด (0 กลุ่ม group_id ซ้ำข้ามชุด)",
+        fontsize=12.2, fontweight="bold", color=NAVY, va="center")
+
+split_cards = [
+    ("train — ชุดฝึกสอน (1,711 แถว)", "จริง 945 + สังเคราะห์ 766 (77%)", BLUE, 0.12, 4.05, [
+        "• เปรียบเหมือน: หนังสือเรียนและแบบฝึกหัด",
+        "• ทำอะไร: ใช้สอนโมเดล, fit TF-IDF และ",
+        "  ปรับสเกลฟีเจอร์ (StandardScaler)",
+        "• หมายเหตุ: ข้อมูลสังเคราะห์อยู่เฉพาะชุดนี้",
+        "  เพื่อช่วยเพิ่มตัวอย่างตอนฝึกเท่านั้น",
+    ]),
+    ("val — ชุดตรวจสอบ/ปรับจูน (217 แถว)", "ข้อมูลจริง 100% (สังเคราะห์ 0)", AMBER, 4.48, 4.05, [
+        "• เปรียบเหมือน: ข้อสอบซ้อมก่อนสอบจริง",
+        "• ทำอะไร: ใช้ปรับ Hyperparameter,",
+        "  เลือกโมเดล และทำ Probability Calibration",
+        "• หมายเหตุ: ต้องเป็นของจริงล้วน เพื่อให้",
+        "  ตัดสินใจเลือกโมเดลตรงกับการใช้งานจริง",
+    ]),
+    ("test — ชุดสอบจริงสุดท้าย (291 แถว)", "ข้อมูลจริง 100% (สังเคราะห์ 0)", GREEN, 8.84, 4.05, [
+        "• เปรียบเหมือน: ข้อสอบปลายภาค (ห้ามเปิดดูก่อน)",
+        "• ทำอะไร: วัดผลครั้งเดียวตอนจบ (Hold-out)",
+        "  เพื่อพิสูจน์ว่าเจอ SMS ใหม่แล้วแม่นจริงไหม",
+        "• หมายเหตุ: ห้ามนำผลชุดนี้ย้อนไปจูนโมเดล",
+        "  เด็ดขาด ไม่งั้นจะเกิดการจำข้อสอบ (Overfit)",
+    ]),
+]
+for title, sub, col, x0, cw, lines in split_cards:
+    ax.add_patch(FancyBboxPatch((x0, 3.08), cw, 2.75, boxstyle="round,pad=0.04", fc=LIGHT, ec=col, lw=1.4))
+    ax.add_patch(FancyBboxPatch((x0, 5.13), cw, 0.70, boxstyle="round,pad=0.02", fc=col, ec="none"))
+    ax.text(x0 + 0.14, 5.60, title, fontsize=10.6, fontweight="bold", color="white", va="center")
+    ax.text(x0 + 0.14, 5.31, sub, fontsize=8.8, color="#F1F5F9", va="center")
+    for idx, ln in enumerate(lines):
+        ax.text(x0 + 0.14, 4.86 - idx * 0.35, ln, fontsize=8.8, color=NAVY, va="center")
+for (x1, x2) in [(4.20, 4.45), (8.56, 8.81)]:
+    ax.annotate("", xy=(x2, 4.45), xytext=(x1, 4.45), arrowprops=dict(arrowstyle="-|>", color=NAVY, lw=2.0))
+
+# Section 2 header: source_type
+ax.text(0.15, 2.68, "2) คอลัมน์ source_type — แหล่งที่มา 4 แบบ (แยกข้อมูลจริง 1,453 แถว ออกจากสังเคราะห์ 766 แถว)",
+        fontsize=12.0, fontweight="bold", color=NAVY, va="center")
+
+src_cards = [
+    ("public_github", "796 แถว (จริง)", GREEN, 0.12, 3.05, [
+        "SMS ภาษาไทยจากแหล่ง",
+        "สาธารณะบน GitHub",
+        "อยู่ใน train / val / test",
+    ]),
+    ("research_curated", "428 แถว (จริง)", GREEN, 3.35, 3.05, [
+        "SMS จริงที่คัดสรรจาก",
+        "ชุดข้อมูลวิจัย (Fake/Real)",
+        "อยู่ใน train / val / test",
+    ]),
+    ("real_ocr", "229 แถว (จริง)", GREEN, 6.58, 3.05, [
+        "ดึงข้อความจากภาพแคป",
+        "หน้าจอด้วย Typhoon OCR",
+        "อยู่ใน train / val / test",
+    ]),
+    ("augmented_no_source", "766 แถว (สังเคราะห์)", RED, 9.81, 3.08, [
+        "ข้อความสร้างเพิ่ม ไม่มีที่มา",
+        "อยู่เฉพาะ train เท่านั้น",
+        "ถูกตัดออกตอนวัด real_only",
+    ]),
+]
+for title, sub, col, x0, cw, lines in src_cards:
+    ax.add_patch(FancyBboxPatch((x0, 0.72), cw, 1.72, boxstyle="round,pad=0.04", fc=LIGHT, ec=col, lw=1.3))
+    ax.add_patch(FancyBboxPatch((x0, 1.88), cw, 0.56, boxstyle="round,pad=0.02", fc=col, ec="none"))
+    ax.text(x0 + 0.12, 2.25, title, fontsize=9.4, fontweight="bold", color="white", va="center", family="DejaVu Sans Mono")
+    ax.text(x0 + 0.12, 2.00, sub, fontsize=8.8, color="#F8FAFC", va="center")
+    for idx, ln in enumerate(lines):
+        ax.text(x0 + 0.12, 1.62 - idx * 0.33, ln, fontsize=8.8, color=NAVY, va="center")
+
+# Small footer note on label_status
+ax.add_patch(FancyBboxPatch((0.12, 0.08), 12.77, 0.46, boxstyle="round,pad=0.02", fc="#EEF2FF", ec="#C7D2FE", lw=1.0))
+ax.text(0.28, 0.31, "หมายเหตุ label_status:  auto_sourced (1,408 แถว ยึดตามแหล่งเดิม)  |  auto_augmented (766 แถว สังเคราะห์)  |  needs_second_review (45 แถว รอผู้ติดป้ายคนที่ 2 ตรวจยืนยัน)",
+        fontsize=8.9, color=NAVY, va="center")
+save(fig, "16_split_and_source_detail.png")
+
 # =============== PPTX ===============
 prs = Presentation(); prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
 blank = prs.slide_layouts[6]
@@ -431,6 +713,21 @@ text_cards("ภาคผนวก ข: ศัพท์สถิติและ�
     ("Threshold และ trade-off FP/FN", ["เกณฑ์ปกติ 0.5 ลดเกณฑ์ = จับ scam มากขึ้น (Recall ↑) แต่เตือนผิดเพิ่ม (Precision ↓)", "เกณฑ์ 3 สี (เขียว/เหลือง/แดง) คือ threshold หลายชั้นที่แอดมินและผู้ใช้ปรับได้"]),
     ("Overfitting vs Generalization", ["Overfitting = จำข้อสอบเก่าเก่ง (train สูง) แต่เจอ SMS ใหม่แล้วทายพลาด", "Generalization = ทาย SMS ใหม่ที่ไม่เคยเห็นได้แม่น (เช็กจาก Group CV + Hold-out)"]),
 ], "เก็บไว้อ่าน", size=11.5)
+chart_slide(0, "ภาคผนวก ค: ฟีเจอร์ทั้งหมดที่ใช้เทส (TF-IDF + 25 Handcrafted)", "12_all_features.png",
+            ["25 ฟีเจอร์ (hf_01–hf_25) ถูกสกัดไว้ล่วงหน้าจากข้อความดิบก่อน mask ใน clean_and_verify_dataset.py (ฟังก์ชัน extract_handcrafted_25) เพื่อไม่ให้ค่าตัวเลข/ลิงก์กลายเป็น 0",
+             "ตอนเทสจริงดึงเฉพาะ text_masked + hf_01–hf_25 เข้าโมเดล — ห้ามใช้ id, text, category, template_id, group_id, source_type, split เป็นฟีเจอร์"], "เก็บไว้อ่าน")
+chart_slide(0, "ภาคผนวก ง: การทำงานของ run_sati_cv.py (ทีละ Method)", "13_script_run_sati_cv.png",
+            ["หัวใจกันรั่วอยู่ที่ build_features(): ทั้ง TF-IDF (make_tfidf + PyThaiNLP newmm) และ Scaler ถูก .fit() ใหม่ทุก fold จาก train (tr) เท่านั้น",
+             "ดึง 25 ฟีเจอร์ผ่านคอลัมน์ขึ้นต้น 'hf_' มาทำ log1p + Scale แล้วใช้ hstack() ต่อเวกเตอร์กับ TF-IDF ก่อนส่งเข้าโมเดล 5 ตัว + ทดสอบ Hold-out 291 แถว"], "เก็บไว้อ่าน")
+chart_slide(0, "ภาคผนวก จ: การทำงานของ run_sati_extra.py (ทีละ Method)", "14_script_run_sati_extra.png",
+            ["จุดต่างจาก run_sati_cv.py: ตัดคำเก็บใน df['toks'] ครั้งเดียวเพื่อรันซ้ำ 3 seed เร็วขึ้น และครอบ CalibratedClassifierCV ให้ Linear SVM ออกค่า % (predict_proba) ได้",
+             "เพิ่มการวิเคราะห์ตามคอมเมนต์สอบ: AUC/Brier, เกณฑ์ความเสี่ยง 3 สี (เขียว/เหลือง/แดง), ตัวอย่างทายผิด (FN/FP) และน้ำหนัก Top Features ของ LR"], "เก็บไว้อ่าน")
+chart_slide(0, "ภาคผนวก ฉ: คอลัมน์ทั้งหมดที่ไม่ได้อยู่ใน 25 Handcrafted", "15_non_hf_columns.png",
+            ["ใน sati_dataset_ml_ready_v2.csv (33 คอลัมน์) มีเพียง text_masked และ hf_01–hf_25 ที่ใช้เป็นฟีเจอร์ X และ label เป็นคำตอบ y",
+             "ส่วน split, group_id, source_type, label_status, id, dataset_version เป็นคอลัมน์กำกับและกันรั่ว — ห้ามส่งเข้าโมเดลเด็ดขาด (โดยเฉพาะ category ในไฟล์เต็มที่แยกคลาสได้ 100%)"], "เก็บไว้อ่าน")
+chart_slide(0, "ภาคผนวก ช: เจาะลึก split (train / val / test) และ source_type", "16_split_and_source_detail.png",
+            ["เหตุผลที่ต้องแยก split เป็น train / val / test: แยก 'ชุดฝึก' ออกจาก 'ชุดปรับจูน' และ 'ชุดสอบจริง' อย่างเด็ดขาด โดย val และ test เป็นข้อมูลจริง 100% ไม่มีกลุ่มซ้ำกับ train",
+             "เหตุผลที่ต้องมี source_type: เพื่อกรองแถวสังเคราะห์ (augmented_no_source) ออกตอนวัดผล (real_only) และเช็กจุดอ่อนรายแหล่ง เช่น public_github และ real_ocr"], "เก็บไว้อ่าน")
 
 out_pptx = HERE / "SATI_weekly_slides.pptx"
 for _name in ("SATI_weekly_slides.pptx", "SATI_weekly_slides_v2.pptx", "SATI_weekly_slides_v3.pptx", "SATI_weekly_slides_v4.pptx"):
