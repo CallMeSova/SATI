@@ -1,0 +1,61 @@
+split_mode,scope,feat,model,accuracy_mean,accuracy_std,precision_mean,precision_std,recall_mean,recall_std,f1_mean,f1_std,auc_mean,auc_std
+v1_random_stratified,all,both,Linear SVM,0.9823,0.0048,0.9915,0.0034,0.9753,0.0093,0.9833,0.0046,0.9971,0.0015
+v1_random_stratified,all,both,Logistic Regression,0.9779,0.0045,0.9828,0.0043,0.9759,0.0069,0.9793,0.0043,0.9968,0.0014
+v1_random_stratified,all,both,Multinomial NB,0.9764,0.0056,0.9738,0.0067,0.9824,0.0074,0.9781,0.0052,0.998,0.0008
+v1_random_stratified,all,both,Random Forest,0.9836,0.0034,0.9854,0.0037,0.984,0.0071,0.9847,0.0033,0.9989,0.0003
+v1_random_stratified,all,both,XGBoost,0.9835,0.0035,0.9849,0.0045,0.9843,0.0063,0.9846,0.0033,0.9984,0.0008
+v1_random_stratified,all,content,Linear SVM,0.9402,0.0087,0.9434,0.0116,0.9453,0.0102,0.9443,0.008,0.9834,0.0032
+v1_random_stratified,all,content,Logistic Regression,0.9415,0.0094,0.9412,0.0118,0.9503,0.0098,0.9457,0.0086,0.9836,0.0031
+v1_random_stratified,all,content,Multinomial NB,0.8937,0.0088,0.8542,0.0118,0.967,0.0067,0.907,0.0072,0.9523,0.0059
+v1_random_stratified,all,content,Random Forest,0.972,0.0045,0.9792,0.0062,0.9684,0.0069,0.9738,0.0042,0.9969,0.001
+v1_random_stratified,all,content,XGBoost,0.9725,0.0048,0.9765,0.0059,0.9721,0.0086,0.9743,0.0045,0.9961,0.0014
+v1_random_stratified,all,context,Linear SVM,0.9864,0.0035,0.9929,0.0036,0.9817,0.0061,0.9872,0.0033,0.9989,0.0006
+v1_random_stratified,all,context,Logistic Regression,0.9849,0.0051,0.9823,0.0067,0.9897,0.0051,0.986,0.0047,0.999,0.0005
+v1_random_stratified,all,context,Multinomial NB,0.9791,0.0054,0.9778,0.0059,0.9835,0.0059,0.9806,0.005,0.9985,0.0006
+v1_random_stratified,all,context,Random Forest,0.9858,0.0038,0.9858,0.005,0.9878,0.0043,0.9868,0.0035,0.999,0.0004
+v1_random_stratified,all,context,XGBoost,0.979,0.004,0.9812,0.0048,0.9796,0.0061,0.9804,0.0038,0.9978,0.0009
+v1_random_stratified,real_only,both,Linear SVM,0.939,0.016,0.9701,0.0118,0.915,0.0317,0.9414,0.0163,0.9793,0.0077
+v1_random_stratified,real_only,both,Logistic Regression,0.9263,0.0146,0.9424,0.0125,0.9192,0.024,0.9305,0.0142,0.9783,0.0061
+v1_random_stratified,real_only,both,Multinomial NB,0.9238,0.0177,0.9189,0.0212,0.942,0.0227,0.9301,0.0163,0.9792,0.0079
+v1_random_stratified,real_only,both,Random Forest,0.942,0.0121,0.9488,0.0113,0.943,0.0261,0.9457,0.0127,0.986,0.0034
+v1_random_stratified,real_only,both,XGBoost,0.9429,0.0104,0.9479,0.0144,0.9459,0.0212,0.9467,0.0107,0.9841,0.0046
+v1_random_stratified,real_only,content,Linear SVM,0.8734,0.0221,0.906,0.0208,0.8534,0.028,0.8788,0.0216,0.9385,0.0111
+v1_random_stratified,real_only,content,Logistic Regression,0.8731,0.0215,0.895,0.0195,0.8655,0.0296,0.8799,0.0214,0.9404,0.0106
+v1_random_stratified,real_only,content,Multinomial NB,0.8096,0.0168,0.7772,0.0182,0.9061,0.0188,0.8366,0.0144,0.8662,0.0176
+v1_random_stratified,real_only,content,Random Forest,0.9054,0.0101,0.931,0.0135,0.8904,0.023,0.91,0.0106,0.9698,0.0047
+v1_random_stratified,real_only,content,XGBoost,0.9088,0.0133,0.9244,0.0135,0.9045,0.0258,0.9141,0.0141,0.9697,0.0061
+v1_random_stratified,real_only,context,Linear SVM,0.9523,0.0124,0.9749,0.012,0.9354,0.0227,0.9546,0.0125,0.9881,0.0061
+v1_random_stratified,real_only,context,Logistic Regression,0.9471,0.018,0.9394,0.0208,0.9641,0.0187,0.9515,0.0166,0.9884,0.0051
+v1_random_stratified,real_only,context,Multinomial NB,0.9286,0.0175,0.9263,0.0191,0.9428,0.0193,0.9344,0.0158,0.9826,0.0066
+v1_random_stratified,real_only,context,Random Forest,0.9501,0.0126,0.9504,0.016,0.9573,0.0151,0.9537,0.012,0.9873,0.0043
+v1_random_stratified,real_only,context,XGBoost,0.9273,0.0107,0.9347,0.0133,0.93,0.0196,0.9322,0.0104,0.9781,0.006
+v1_template_group,all,both,Linear SVM,0.9616,0.0155,0.9516,0.0245,0.9788,0.0066,0.9649,0.0137,0.9946,0.002
+v1_template_group,all,both,Logistic Regression,0.9527,0.0128,0.9388,0.0211,0.9759,0.006,0.9569,0.0112,0.9935,0.0018
+v1_template_group,all,both,Multinomial NB,0.9648,0.0066,0.954,0.0119,0.9818,0.0039,0.9676,0.0059,0.9955,0.0024
+v1_template_group,all,both,Random Forest,0.9651,0.0141,0.9532,0.0253,0.9841,0.0058,0.9682,0.0123,0.9959,0.0016
+v1_template_group,all,both,XGBoost,0.9582,0.0141,0.9408,0.0232,0.9846,0.0049,0.9621,0.0123,0.9909,0.0053
+v1_template_group,all,content,Linear SVM,0.9284,0.0188,0.9275,0.0225,0.9405,0.0224,0.9337,0.0174,0.9773,0.007
+v1_template_group,all,content,Logistic Regression,0.9237,0.0174,0.9148,0.0194,0.9461,0.0186,0.9301,0.0159,0.9772,0.0062
+v1_template_group,all,content,Multinomial NB,0.8861,0.0315,0.8469,0.042,0.9646,0.0058,0.9014,0.0245,0.9502,0.0159
+v1_template_group,all,content,Random Forest,0.9481,0.0149,0.9385,0.029,0.9678,0.0097,0.9526,0.0129,0.9871,0.004
+v1_template_group,all,content,XGBoost,0.9493,0.0137,0.938,0.0242,0.9704,0.0096,0.9537,0.0119,0.9874,0.0057
+v1_template_group,all,context,Linear SVM,0.9829,0.0067,0.9815,0.0131,0.9868,0.0041,0.9841,0.0061,0.9966,0.004
+v1_template_group,all,context,Logistic Regression,0.9768,0.0053,0.9676,0.0097,0.9901,0.0044,0.9787,0.0048,0.9963,0.0041
+v1_template_group,all,context,Multinomial NB,0.9707,0.0081,0.9617,0.0136,0.9847,0.0057,0.973,0.0073,0.9967,0.0024
+v1_template_group,all,context,Random Forest,0.9651,0.0142,0.9493,0.0232,0.9883,0.004,0.9682,0.0126,0.9964,0.0018
+v1_template_group,all,context,XGBoost,0.9506,0.0194,0.933,0.0303,0.9792,0.0055,0.9553,0.0169,0.9887,0.0052
+v1_template_group,real_only,both,Linear SVM,0.9363,0.0116,0.9517,0.0175,0.9294,0.0221,0.9401,0.0111,0.9795,0.0079
+v1_template_group,real_only,both,Logistic Regression,0.9183,0.0069,0.9267,0.0146,0.9217,0.0172,0.924,0.0065,0.9762,0.0072
+v1_template_group,real_only,both,Multinomial NB,0.9176,0.0129,0.9071,0.0221,0.9443,0.009,0.9251,0.0112,0.9763,0.0078
+v1_template_group,real_only,both,Random Forest,0.9346,0.0108,0.9334,0.0204,0.947,0.0194,0.9399,0.0092,0.9831,0.0052
+v1_template_group,real_only,both,XGBoost,0.9343,0.0138,0.9303,0.0208,0.9499,0.015,0.9398,0.0121,0.9784,0.0086
+v1_template_group,real_only,content,Linear SVM,0.8684,0.0131,0.8982,0.0201,0.8528,0.0261,0.8746,0.0143,0.9393,0.0057
+v1_template_group,real_only,content,Logistic Regression,0.8686,0.0108,0.8915,0.0165,0.8612,0.027,0.8757,0.0124,0.9399,0.0065
+v1_template_group,real_only,content,Multinomial NB,0.8004,0.0216,0.7698,0.0281,0.8996,0.0158,0.8293,0.0174,0.8642,0.0154
+v1_template_group,real_only,content,Random Forest,0.9017,0.013,0.9215,0.0209,0.8941,0.0273,0.9072,0.0137,0.9636,0.005
+v1_template_group,real_only,content,XGBoost,0.9004,0.0117,0.9114,0.0177,0.9033,0.0266,0.907,0.0129,0.9637,0.0076
+v1_template_group,real_only,context,Linear SVM,0.9545,0.0131,0.9621,0.0247,0.9541,0.0125,0.9578,0.0115,0.9862,0.0081
+v1_template_group,real_only,context,Logistic Regression,0.9442,0.0124,0.9332,0.0223,0.9664,0.0126,0.9493,0.0106,0.9861,0.0074
+v1_template_group,real_only,context,Multinomial NB,0.9263,0.0182,0.9191,0.0254,0.9475,0.0183,0.9328,0.0161,0.9803,0.0075
+v1_template_group,real_only,context,Random Forest,0.9437,0.0135,0.9369,0.0208,0.9609,0.0147,0.9486,0.0119,0.9846,0.0064
+v1_template_group,real_only,context,XGBoost,0.9177,0.0136,0.9187,0.0202,0.93,0.0173,0.9241,0.0126,0.9705,0.0082

@@ -24,3 +24,7 @@ desktop.ini
 # Environment & secrets
 .env
 .env.*
+
+# Run logs & intermediate numpy arrays
+*_log.txt
+cv_results_full/*.npy

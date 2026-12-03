@@ -1,0 +1,16 @@
+accuracy,precision,recall,f1,feat_set,model,TN,FP,FN,TP
+0.9175,0.9236,0.9236,0.9236,combined,Logistic Regression,122,12,12,145
+0.9107,0.883,0.9618,0.9207,combined,Multinomial NB,114,20,6,151
+0.921,0.9136,0.9427,0.9279,combined,Linear SVM,120,14,9,148
+0.9381,0.9212,0.9682,0.9441,combined,Random Forest,121,13,5,152
+0.9416,0.943,0.949,0.946,combined,XGBoost,125,9,8,149
+0.8694,0.8889,0.8662,0.8774,hf,Logistic Regression,117,17,21,136
+0.7663,0.7236,0.9172,0.809,hf,Multinomial NB,79,55,13,144
+0.866,0.8782,0.8726,0.8754,hf,Linear SVM,115,19,20,137
+0.9072,0.9167,0.9108,0.9137,hf,Random Forest,121,13,14,143
+0.9175,0.908,0.9427,0.925,hf,XGBoost,119,15,9,148
+0.9347,0.9259,0.9554,0.9404,tfidf,Logistic Regression,122,12,7,150
+0.9072,0.8869,0.949,0.9169,tfidf,Multinomial NB,115,19,8,149
+0.9313,0.9255,0.949,0.9371,tfidf,Linear SVM,122,12,8,149
+0.9313,0.9152,0.9618,0.9379,tfidf,Random Forest,120,14,6,151
+0.9278,0.9198,0.949,0.9342,tfidf,XGBoost,121,13,8,149
