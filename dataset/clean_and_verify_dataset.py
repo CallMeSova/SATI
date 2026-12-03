@@ -40,12 +40,14 @@ import hashlib
 from collections import Counter, defaultdict
 from pathlib import Path
 
-BASE_DIR = Path(r"C:\Users\67011212036\SATI\dataset")
+BASE_DIR = Path(__file__).resolve().parent
+VER2_DIR = BASE_DIR / "ver2"
+VER2_DIR.mkdir(exist_ok=True, parents=True)
 XLSX_PATH = BASE_DIR / "Dataset Scamer SMS.xlsx"
-CLEAN_CSV = BASE_DIR / "sati_dataset_cleaned.csv"
-ML_READY_CSV = BASE_DIR / "sati_dataset_ml_ready_v2.csv"
-CHANGELOG_CSV = BASE_DIR / "cleaning_changelog.csv"
-REVIEW_QUEUE_CSV = BASE_DIR / "review_queue.csv"
+CLEAN_CSV = VER2_DIR / "sati_dataset_cleaned.csv"
+ML_READY_CSV = VER2_DIR / "sati_dataset_ml_ready_v2.csv"
+CHANGELOG_CSV = VER2_DIR / "cleaning_changelog.csv"
+REVIEW_QUEUE_CSV = VER2_DIR / "review_queue.csv"
 
 DATASET_VERSION = "v2.0"
 MAX_AUG_PER_GROUP = 5

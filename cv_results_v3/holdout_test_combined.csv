@@ -1,0 +1,6 @@
+accuracy,precision,recall,f1,feat_set,model,TN,FP,FN,TP
+0.8918,0.907,0.8731,0.8897,combined,Logistic Regression,122,12,17,117
+0.9216,0.8951,0.9552,0.9242,combined,Multinomial NB,119,15,6,128
+0.9216,0.938,0.903,0.9202,combined,Linear SVM,126,8,13,121
+0.9104,0.9231,0.8955,0.9091,combined,Random Forest,124,10,14,120
+0.903,0.8971,0.9104,0.9037,combined,XGBoost,120,14,12,122

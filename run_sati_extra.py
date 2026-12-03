@@ -5,7 +5,7 @@
  3) Probability -> % ความเสี่ยง -> 3 ระดับ เขียว/เหลือง/แดง (threshold) - อ.แป๊ก/อ.น้ำฝน
  4) จำนวนฟีเจอร์ และ top features ที่อธิบายได้
 """
-import json, re, sys, warnings
+import argparse, json, re, sys, warnings
 from pathlib import Path
 import numpy as np, pandas as pd
 from scipy.sparse import csr_matrix, hstack
@@ -27,8 +27,13 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent))
 from run_sati_cv import prep
 
-OUT = Path("cv_results_extra"); OUT.mkdir(exist_ok=True)
-df = pd.read_csv("dataset/sati_dataset_ml_ready_v2.csv")
+ap = argparse.ArgumentParser()
+ap.add_argument("--data", default="dataset/ver2/sati_dataset_ml_ready_v2.csv")
+ap.add_argument("--out", default="cv_results_extra")
+args = ap.parse_args()
+
+OUT = Path(args.out); OUT.mkdir(exist_ok=True, parents=True)
+df = pd.read_csv(args.data)
 df["text_prep"] = df["text_masked"].map(prep)
 df["toks"] = df["text_prep"].map(lambda t: [w for w in word_tokenize(t, engine="newmm", keep_whitespace=False) if w.strip()])
 hf_cols = [c for c in df.columns if c.startswith("hf_")]

@@ -11,7 +11,7 @@ SATI - Stratified Group 5-Fold Cross-Validation บน sati_dataset_ml_ready_v2.
 
 วิธีรัน:
     pip install pandas scikit-learn pythainlp xgboost
-    python run_sati_cv.py --data sati_dataset_ml_ready_v2.csv --out cv_results
+    python run_sati_cv.py --data dataset\sati_dataset_ml_ready_v2.csv --out cv_results
 
 ถ้าไม่มี pythainlp จะใช้ char n-gram TF-IDF แทน (fallback)
 ถ้าไม่มี xgboost จะใช้ HistGradientBoosting แทน
@@ -118,7 +118,7 @@ def metrics(y, p):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="sati_dataset_ml_ready_v2.csv")
+    ap.add_argument("--data", default="dataset/ver2/sati_dataset_ml_ready_v2.csv")
     ap.add_argument("--out", default="cv_results")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--feat_sets", default="tfidf,hf,combined",
