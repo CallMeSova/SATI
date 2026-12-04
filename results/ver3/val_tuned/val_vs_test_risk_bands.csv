@@ -1,0 +1,19 @@
+feat_set,model,eval_split,auc,brier,green_below,red_from,green_n,green_scam_pct,yellow_n,yellow_scam_pct,red_n,red_scam_pct
+tfidf,Random Forest,val (train->val),0.9736,0.0604,0.2,0.8,74,1.4,42,45.2,84,95.2
+tfidf,Random Forest,val (train->val),0.9736,0.0604,0.3,0.7,82,2.4,24,37.5,94,94.7
+tfidf,Random Forest,val (train->val),0.9736,0.0604,0.4,0.8,91,3.3,25,68.0,84,95.2
+tfidf,Random Forest,test (train->test),0.9799,0.0608,0.2,0.8,86,0.0,59,28.8,123,95.1
+tfidf,Random Forest,test (train->test),0.9799,0.0608,0.3,0.7,101,0.0,36,27.8,131,94.7
+tfidf,Random Forest,test (train->test),0.9799,0.0608,0.4,0.8,114,2.6,31,45.2,123,95.1
+tfidf,Random Forest,test (train+val->test),0.9866,0.046,0.2,0.8,104,1.0,45,42.2,119,95.8
+tfidf,Random Forest,test (train+val->test),0.9866,0.046,0.3,0.7,114,0.9,26,42.3,128,95.3
+tfidf,Random Forest,test (train+val->test),0.9866,0.046,0.4,0.8,121,1.7,28,64.3,119,95.8
+combined,Random Forest,val (train->val),0.9723,0.0633,0.2,0.8,84,2.4,29,58.6,87,93.1
+combined,Random Forest,val (train->val),0.9723,0.0633,0.3,0.7,91,3.3,11,63.6,98,91.8
+combined,Random Forest,val (train->val),0.9723,0.0633,0.4,0.8,93,4.3,20,75.0,87,93.1
+combined,Random Forest,test (train->test),0.976,0.0628,0.2,0.8,97,1.0,51,37.3,120,95.0
+combined,Random Forest,test (train->test),0.976,0.0628,0.3,0.7,109,2.8,34,35.3,125,95.2
+combined,Random Forest,test (train->test),0.976,0.0628,0.4,0.8,117,3.4,31,51.6,120,95.0
+combined,Random Forest,test (train+val->test),0.9833,0.0497,0.2,0.8,109,0.9,38,44.7,121,95.9
+combined,Random Forest,test (train+val->test),0.9833,0.0497,0.3,0.7,119,2.5,25,52.0,124,95.2
+combined,Random Forest,test (train+val->test),0.9833,0.0497,0.4,0.8,129,3.9,18,72.2,121,95.9

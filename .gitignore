@@ -27,4 +27,5 @@ desktop.ini
 
 # Run logs & intermediate numpy arrays
 *_log.txt
-cv_results_full/*.npy
+results/logs/
+results/ver2/cv_5fold/*.npy

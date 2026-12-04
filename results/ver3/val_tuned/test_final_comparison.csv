@@ -1,0 +1,46 @@
+feat_set,model,setting,accuracy,precision,recall,f1,auc,brier,TN,FP,FN,TP
+tfidf,Logistic Regression,default_train_to_test,0.9328,0.9203,0.9478,0.9338,0.9832,0.0735,123,11,7,127
+tfidf,Logistic Regression,tuned_train_to_test,0.9366,0.927,0.9478,0.9373,0.9867,0.0454,124,10,7,127
+tfidf,Logistic Regression,tuned_refit_trainval_to_test,0.9552,0.9485,0.9627,0.9556,0.9884,0.0407,127,7,5,129
+tfidf,Multinomial NB,default_train_to_test,0.9104,0.8986,0.9254,0.9118,0.9797,0.0598,120,14,10,124
+tfidf,Multinomial NB,tuned_train_to_test,0.9142,0.8993,0.9328,0.9158,0.9793,0.0661,120,14,9,125
+tfidf,Multinomial NB,tuned_refit_trainval_to_test,0.9104,0.8986,0.9254,0.9118,0.9835,0.0585,120,14,10,124
+tfidf,Linear SVM,default_train_to_test,0.9478,0.9412,0.9552,0.9481,0.9866,0.1299,126,8,6,128
+tfidf,Linear SVM,tuned_train_to_test,0.9366,0.9091,0.9701,0.9386,0.9826,0.1258,121,13,4,130
+tfidf,Linear SVM,tuned_refit_trainval_to_test,0.9403,0.9155,0.9701,0.942,0.9864,0.1199,122,12,4,130
+tfidf,Random Forest,default_train_to_test,0.9328,0.9462,0.9179,0.9318,0.9819,0.0756,127,7,11,123
+tfidf,Random Forest,tuned_train_to_test,0.9254,0.8851,0.9776,0.9291,0.9828,0.0875,117,17,3,131
+tfidf,Random Forest,tuned_refit_trainval_to_test,0.9515,0.9231,0.9851,0.9531,0.9883,0.079,123,11,2,132
+tfidf,XGBoost,default_train_to_test,0.8955,0.8841,0.9104,0.8971,0.9657,0.0716,118,16,12,122
+tfidf,XGBoost,tuned_train_to_test,0.8955,0.8955,0.8955,0.8955,0.9635,0.074,120,14,14,120
+tfidf,XGBoost,tuned_refit_trainval_to_test,0.8955,0.9015,0.8881,0.8947,0.967,0.0696,121,13,15,119
+hf,Logistic Regression,default_train_to_test,0.8246,0.8222,0.8284,0.8253,0.8968,0.1294,110,24,23,111
+hf,Logistic Regression,tuned_train_to_test,0.8209,0.8162,0.8284,0.8222,0.8956,0.1298,109,25,23,111
+hf,Logistic Regression,tuned_refit_trainval_to_test,0.8284,0.8235,0.8358,0.8296,0.9015,0.1243,110,24,22,112
+hf,Multinomial NB,default_train_to_test,0.7537,0.7297,0.806,0.766,0.793,0.1956,94,40,26,108
+hf,Multinomial NB,tuned_train_to_test,0.7575,0.7315,0.8134,0.7703,0.7937,0.1953,94,40,25,109
+hf,Multinomial NB,tuned_refit_trainval_to_test,0.7612,0.7365,0.8134,0.773,0.796,0.1941,95,39,25,109
+hf,Linear SVM,default_train_to_test,0.8172,0.8102,0.8284,0.8192,0.8965,0.144,108,26,23,111
+hf,Linear SVM,tuned_train_to_test,0.8358,0.8358,0.8358,0.8358,0.8909,0.1311,112,22,22,112
+hf,Linear SVM,tuned_refit_trainval_to_test,0.8396,0.8421,0.8358,0.839,0.8945,0.1265,113,21,22,112
+hf,Random Forest,default_train_to_test,0.8619,0.8593,0.8657,0.8625,0.9349,0.1005,115,19,18,116
+hf,Random Forest,tuned_train_to_test,0.8582,0.8529,0.8657,0.8593,0.9357,0.0999,114,20,18,116
+hf,Random Forest,tuned_refit_trainval_to_test,0.8769,0.8797,0.8731,0.8764,0.9498,0.0919,118,16,17,117
+hf,XGBoost,default_train_to_test,0.847,0.8394,0.8582,0.8487,0.9327,0.1181,112,22,19,115
+hf,XGBoost,tuned_train_to_test,0.8619,0.8593,0.8657,0.8625,0.9313,0.1131,115,19,18,116
+hf,XGBoost,tuned_refit_trainval_to_test,0.8694,0.8722,0.8657,0.8689,0.947,0.0999,117,17,18,116
+combined,Logistic Regression,default_train_to_test,0.8955,0.9141,0.8731,0.8931,0.9584,0.0789,123,11,17,117
+combined,Logistic Regression,tuned_train_to_test,0.9179,0.9242,0.9104,0.9173,0.9821,0.0511,124,10,12,122
+combined,Logistic Regression,tuned_refit_trainval_to_test,0.944,0.9542,0.9328,0.9434,0.9855,0.0482,128,6,9,125
+combined,Multinomial NB,default_train_to_test,0.9291,0.9078,0.9552,0.9309,0.9793,0.0583,121,13,6,128
+combined,Multinomial NB,tuned_train_to_test,0.9142,0.8993,0.9328,0.9158,0.9828,0.0621,120,14,9,125
+combined,Multinomial NB,tuned_refit_trainval_to_test,0.9142,0.9051,0.9254,0.9151,0.986,0.0541,121,13,10,124
+combined,Linear SVM,default_train_to_test,0.9216,0.938,0.903,0.9202,0.9812,0.1087,126,8,13,121
+combined,Linear SVM,tuned_train_to_test,0.9366,0.9398,0.9328,0.9363,0.9874,0.0955,126,8,9,125
+combined,Linear SVM,tuned_refit_trainval_to_test,0.9478,0.9545,0.9403,0.9474,0.9874,0.0909,128,6,8,126
+combined,Random Forest,default_train_to_test,0.9179,0.9308,0.903,0.9167,0.9677,0.0786,125,9,13,121
+combined,Random Forest,tuned_train_to_test,0.9366,0.9466,0.9254,0.9358,0.9749,0.0847,127,7,10,124
+combined,Random Forest,tuned_refit_trainval_to_test,0.944,0.9474,0.9403,0.9438,0.9846,0.0774,127,7,8,126
+combined,XGBoost,default_train_to_test,0.9104,0.9044,0.9179,0.9111,0.9634,0.0752,121,13,11,123
+combined,XGBoost,tuned_train_to_test,0.8955,0.8897,0.903,0.8963,0.9626,0.0793,119,15,13,121
+combined,XGBoost,tuned_refit_trainval_to_test,0.9067,0.8978,0.9179,0.9077,0.9734,0.0671,120,14,11,123
