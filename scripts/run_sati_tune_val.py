@@ -215,7 +215,7 @@ MODEL_SPECS = {
 def main():
     t0 = time.time()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="dataset/ver3/sati_dataset_ml_ready_v3.csv")
+    ap.add_argument("--data", default="dataset/ver3/v3_ml.csv")
     ap.add_argument("--out", default="results/ver3/val_tuned")
     args = ap.parse_args()
 

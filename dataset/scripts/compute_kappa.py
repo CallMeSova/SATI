@@ -10,7 +10,7 @@ import csv
 from collections import Counter
 from pathlib import Path
 
-REVIEW_CSV = Path(__file__).resolve().parent.parent / "ver3" / "review_queue_v3.csv"
+REVIEW_CSV = Path(__file__).resolve().parent.parent / "ver3" / "v3_review.csv"
 
 
 def cohens_kappa(y1, y2):

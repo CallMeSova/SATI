@@ -31,10 +31,10 @@ VER3_DIR = BASE_DIR / "ver3"
 VER3_DIR.mkdir(exist_ok=True, parents=True)
 
 XLSX_PATH = BASE_DIR / "raw" / "Dataset Scamer SMS.xlsx"
-CLEAN_CSV = VER3_DIR / "sati_dataset_cleaned_v3.csv"
-ML_READY_CSV = VER3_DIR / "sati_dataset_ml_ready_v3.csv"
-CHANGELOG_CSV = VER3_DIR / "cleaning_changelog_v3.csv"
-REVIEW_QUEUE_CSV = VER3_DIR / "review_queue_v3.csv"
+CLEAN_CSV = VER3_DIR / "v3_full.csv"
+ML_READY_CSV = VER3_DIR / "v3_ml.csv"
+CHANGELOG_CSV = VER3_DIR / "v3_changelog.csv"
+REVIEW_QUEUE_CSV = VER3_DIR / "v3_review.csv"
 
 DATASET_VERSION = "v3.0"
 MAX_AUG_PER_GROUP = v2.MAX_AUG_PER_GROUP

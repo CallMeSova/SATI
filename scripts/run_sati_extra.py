@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from run_sati_cv import prep
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--data", default="dataset/ver3/sati_dataset_ml_ready_v3.csv")
+ap.add_argument("--data", default="dataset/ver3/v3_ml.csv")
 ap.add_argument("--out", default="results/ver3/cv_3seeds_extra")
 args = ap.parse_args()
 

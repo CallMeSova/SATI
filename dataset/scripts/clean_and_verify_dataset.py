@@ -44,10 +44,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 VER2_DIR = BASE_DIR / "ver2"
 VER2_DIR.mkdir(exist_ok=True, parents=True)
 XLSX_PATH = BASE_DIR / "raw" / "Dataset Scamer SMS.xlsx"
-CLEAN_CSV = VER2_DIR / "sati_dataset_cleaned.csv"
-ML_READY_CSV = VER2_DIR / "sati_dataset_ml_ready_v2.csv"
-CHANGELOG_CSV = VER2_DIR / "cleaning_changelog.csv"
-REVIEW_QUEUE_CSV = VER2_DIR / "review_queue.csv"
+CLEAN_CSV = VER2_DIR / "v2_full.csv"
+ML_READY_CSV = VER2_DIR / "v2_ml.csv"
+CHANGELOG_CSV = VER2_DIR / "v2_changelog.csv"
+REVIEW_QUEUE_CSV = VER2_DIR / "v2_review.csv"
 
 DATASET_VERSION = "v2.0"
 MAX_AUG_PER_GROUP = 5

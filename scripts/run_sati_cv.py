@@ -118,7 +118,7 @@ def metrics(y, p):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="dataset/ver3/sati_dataset_ml_ready_v3.csv")
+    ap.add_argument("--data", default="dataset/ver3/v3_ml.csv")
     ap.add_argument("--out", default="results/ver3/cv_5fold")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--feat_sets", default="tfidf,hf,combined",
