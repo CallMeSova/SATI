@@ -1,0 +1,6 @@
+source_type,n,accuracy,recall_scam
+augmented_no_source,612.0,0.9461,0.9935
+public_github,795.0,0.9245,0.9416
+real_ocr,279.0,0.9498,0.9487
+real_sms_export,82.0,0.9634,0.0
+research_curated,428.0,0.9696,0.9621
