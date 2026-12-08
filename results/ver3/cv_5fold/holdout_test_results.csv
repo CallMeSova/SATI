@@ -2,15 +2,18 @@ accuracy,precision,recall,f1,feat_set,model,TN,FP,FN,TP
 0.8918,0.907,0.8731,0.8897,combined,Logistic Regression,122,12,17,117
 0.9216,0.8951,0.9552,0.9242,combined,Multinomial NB,119,15,6,128
 0.9216,0.938,0.903,0.9202,combined,Linear SVM,126,8,13,121
+0.8619,0.8489,0.8806,0.8645,combined,Decision Tree,113,21,16,118
 0.9104,0.9231,0.8955,0.9091,combined,Random Forest,124,10,14,120
 0.903,0.8971,0.9104,0.9037,combined,XGBoost,120,14,12,122
 0.8246,0.8222,0.8284,0.8253,hf,Logistic Regression,110,24,23,111
 0.7537,0.7297,0.806,0.766,hf,Multinomial NB,94,40,26,108
 0.8172,0.8102,0.8284,0.8192,hf,Linear SVM,108,26,23,111
+0.8134,0.8043,0.8284,0.8162,hf,Decision Tree,107,27,23,111
 0.8619,0.8593,0.8657,0.8625,hf,Random Forest,115,19,18,116
 0.847,0.8394,0.8582,0.8487,hf,XGBoost,112,22,19,115
 0.9328,0.9203,0.9478,0.9338,tfidf,Logistic Regression,123,11,7,127
 0.9067,0.8921,0.9254,0.9084,tfidf,Multinomial NB,119,15,10,124
 0.9478,0.9412,0.9552,0.9481,tfidf,Linear SVM,126,8,6,128
+0.8545,0.8519,0.8582,0.855,tfidf,Decision Tree,114,20,19,115
 0.9254,0.9254,0.9254,0.9254,tfidf,Random Forest,124,10,10,124
 0.9104,0.9167,0.903,0.9098,tfidf,XGBoost,123,11,13,121

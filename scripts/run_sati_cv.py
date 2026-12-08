@@ -5,7 +5,7 @@ SATI - Stratified Group 5-Fold Cross-Validation บน sati_dataset_ml_ready_v2.
 ทำตามที่ proposal ระบุ (หัวข้อ 1.4.2.5):
   - Stratified Group 5-Fold โดยจัดกลุ่มด้วย group_id (ข้อความที่ซ้ำ/คล้ายกันอยู่ fold เดียวกัน)
   - TF-IDF unigram + bigram (ตัดคำด้วย PyThaiNLP) ผสมกับ handcrafted features 25 ตัว
-  - เทียบ 5 โมเดล: Logistic Regression, Multinomial NB, Linear SVM, Random Forest, XGBoost
+  - เทียบ 6 โมเดล: Logistic Regression, Multinomial NB, Linear SVM, Decision Tree, Random Forest, XGBoost
   - TF-IDF ถูก fit ใหม่ในแต่ละ fold จากข้อมูลฝึกของ fold นั้นเท่านั้น (ไม่รั่ว)
   - Scam = positive class
 
@@ -33,6 +33,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 from sklearn.svm import LinearSVC
+from sklearn.tree import DecisionTreeClassifier
 
 warnings.filterwarnings("ignore")
 
@@ -78,6 +79,7 @@ def get_models():
         "Logistic Regression": ("lr", LogisticRegression(max_iter=3000, C=2, class_weight="balanced")),
         "Multinomial NB": ("nb", MultinomialNB(alpha=0.3)),
         "Linear SVM": ("svm", LinearSVC(C=0.5, class_weight="balanced")),
+        "Decision Tree": ("dt", DecisionTreeClassifier(class_weight="balanced", random_state=42)),
         "Random Forest": ("rf", RandomForestClassifier(n_estimators=200, class_weight="balanced",
                                                        n_jobs=-1, random_state=42)),
     }
@@ -94,7 +96,7 @@ def build_features(kind, feat_set, tr, te, hf_cols):
     """คืน (Xtr, Xte) โดย fit ทุกอย่างจากข้อมูลฝึกของ fold นั้นเท่านั้น"""
     parts_tr, parts_te = [], []
     if feat_set in ("tfidf", "combined"):
-        tf = make_tfidf(3000 if kind in ("rf", "hgb", "xgb") else 20000).fit(tr["text_prep"])
+        tf = make_tfidf(3000 if kind in ("dt", "rf", "hgb", "xgb") else 20000).fit(tr["text_prep"])
         parts_tr.append(tf.transform(tr["text_prep"]))
         parts_te.append(tf.transform(te["text_prep"]))
     if feat_set in ("hf", "combined"):
@@ -138,7 +140,8 @@ def main():
                 .agg(["mean", "std"]).round(4))
         summ.columns = [f"{a}_{b}" for a, b in summ.columns]
         summ.reset_index().to_csv(out / "cv_summary.csv", index=False)
-        ho = pd.concat([pd.read_csv(f) for f in sorted(out.glob("holdout_test_*.csv"))])
+        ho = pd.concat([pd.read_csv(f) for f in sorted(out.glob("holdout_test_*.csv"))
+                        if f.name != "holdout_test_results.csv"])
         ho.to_csv(out / "holdout_test_results.csv", index=False)
         best = (summ.reset_index().query("scope == 'real_only' and feat_set == 'combined'")
                 .sort_values("f1_mean", ascending=False).iloc[0])

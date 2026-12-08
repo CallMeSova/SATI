@@ -37,6 +37,22 @@
     "val_f1_default": 0.9109,
     "val_f1_tuned": 0.9208
   },
+  "tfidf__Decision Tree": {
+    "default": {
+      "criterion": "gini",
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "class_weight": "balanced"
+    },
+    "best": {
+      "criterion": "entropy",
+      "max_depth": 20,
+      "min_samples_leaf": 1,
+      "class_weight": "balanced"
+    },
+    "val_f1_default": 0.8756,
+    "val_f1_tuned": 0.8966
+  },
   "tfidf__Random Forest": {
     "default": {
       "n_estimators": 200,
@@ -111,6 +127,22 @@
     "val_f1_default": 0.8,
     "val_f1_tuned": 0.8148
   },
+  "hf__Decision Tree": {
+    "default": {
+      "criterion": "gini",
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "class_weight": "balanced"
+    },
+    "best": {
+      "criterion": "gini",
+      "max_depth": 10,
+      "min_samples_leaf": 2,
+      "class_weight": "balanced"
+    },
+    "val_f1_default": 0.8021,
+    "val_f1_tuned": 0.8247
+  },
   "hf__Random Forest": {
     "default": {
       "n_estimators": 200,
@@ -184,6 +216,22 @@
     },
     "val_f1_default": 0.9091,
     "val_f1_tuned": 0.9128
+  },
+  "combined__Decision Tree": {
+    "default": {
+      "criterion": "gini",
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "class_weight": "balanced"
+    },
+    "best": {
+      "criterion": "gini",
+      "max_depth": 20,
+      "min_samples_leaf": 2,
+      "class_weight": "balanced"
+    },
+    "val_f1_default": 0.8557,
+    "val_f1_tuned": 0.8614
   },
   "combined__Random Forest": {
     "default": {

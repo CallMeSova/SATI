@@ -8,8 +8,8 @@ Protocol (Zero Data Leakage):
        - val   :   200 rows (100 Normal / 100 Scam; 100% real) -> Tuning + Thresholds
        - test  :   268 rows (134 Normal / 134 Scam; 100% real) -> Untouched final exam!
   2. TF-IDF (PyThaiNLP newmm 1-2gram) & Scalers are fit ONLY on `train` during tuning.
-  3. Tunes all 5 Proposal models across all 3 feature sets (`tfidf`, `hf`, `combined`):
-       - Logistic Regression, Multinomial NB, Linear SVM, Random Forest, XGBoost
+  3. Tunes all 6 models across all 3 feature sets (`tfidf`, `hf`, `combined`):
+       - Logistic Regression, Multinomial NB, Linear SVM, Decision Tree, Random Forest, XGBoost
      Every grid includes the original default from `run_sati_cv.py` for exact before/after comparison.
   4. Selects best hyperparameters per (feat_set, model) strictly on `val` (F1, tie-break ROC-AUC, then Acc).
   5. Evaluates untouched `test` ONCE at the end:
@@ -52,6 +52,7 @@ from sklearn.metrics import (
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 from sklearn.svm import LinearSVC
+from sklearn.tree import DecisionTreeClassifier
 from xgboost import XGBClassifier
 
 warnings.filterwarnings("ignore")
@@ -74,7 +75,7 @@ def build_feature_matrices(kind: str, feat_set: str, tr_df: pd.DataFrame, ev_df:
     """Fit TF-IDF & Scaler STRICTLY on `tr_df`, transform both `tr_df` and `ev_df`."""
     parts_tr, parts_ev = [], []
     if feat_set in ("tfidf", "combined"):
-        max_feat = 3000 if kind in ("rf", "xgb") else 20000
+        max_feat = 3000 if kind in ("dt", "rf", "xgb") else 20000
         vec = TfidfVectorizer(
             tokenizer=IDENT,
             preprocessor=IDENT,
@@ -115,6 +116,8 @@ def make_model(kind: str, params: dict):
         return MultinomialNB(**params)
     if kind == "svm":
         return LinearSVC(random_state=42, max_iter=5000, **params)
+    if kind == "dt":
+        return DecisionTreeClassifier(random_state=42, **params)
     if kind == "rf":
         return RandomForestClassifier(n_jobs=-1, random_state=42, **params)
     if kind == "xgb":
@@ -179,6 +182,16 @@ MODEL_SPECS = {
             "C": [0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 2.0, 5.0],
             "class_weight": ["balanced", None],
             "loss": ["squared_hinge", "hinge"],
+        }),
+    ),
+    "Decision Tree": (
+        "dt",
+        {"criterion": "gini", "max_depth": None, "min_samples_leaf": 1, "class_weight": "balanced"},
+        expand_grid({
+            "criterion": ["gini", "entropy"],
+            "max_depth": [None, 10, 20, 40],
+            "min_samples_leaf": [1, 2, 4, 8],
+            "class_weight": ["balanced"],
         }),
     ),
     "Random Forest": (
@@ -265,7 +278,7 @@ def main():
 
         for model_name, (kind, default_params, grid) in MODEL_SPECS.items():
             # Cache key depends on vectorizer/scaler regime
-            ck = (kind if kind in ("nb", "rf", "xgb") else "linear")
+            ck = "tree_csr" if kind in ("dt", "rf") else (kind if kind in ("nb", "xgb") else "linear")
             if ck not in mat_cache_tr_va:
                 mat_cache_tr_va[ck] = build_feature_matrices(kind, feat_set, tr_df, va_df, hf_cols)
             Xtr, Xva = mat_cache_tr_va[ck]

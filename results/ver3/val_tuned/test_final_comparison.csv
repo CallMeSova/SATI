@@ -8,6 +8,9 @@ tfidf,Multinomial NB,tuned_refit_trainval_to_test,0.9104,0.8986,0.9254,0.9118,0.
 tfidf,Linear SVM,default_train_to_test,0.9478,0.9412,0.9552,0.9481,0.9866,0.1299,126,8,6,128
 tfidf,Linear SVM,tuned_train_to_test,0.9366,0.9091,0.9701,0.9386,0.9826,0.1258,121,13,4,130
 tfidf,Linear SVM,tuned_refit_trainval_to_test,0.9403,0.9155,0.9701,0.942,0.9864,0.1199,122,12,4,130
+tfidf,Decision Tree,default_train_to_test,0.8582,0.881,0.8284,0.8538,0.8582,0.1418,119,15,23,111
+tfidf,Decision Tree,tuned_train_to_test,0.847,0.8444,0.8507,0.8476,0.8459,0.1531,113,21,20,114
+tfidf,Decision Tree,tuned_refit_trainval_to_test,0.8582,0.8582,0.8582,0.8582,0.8435,0.1436,115,19,19,115
 tfidf,Random Forest,default_train_to_test,0.9328,0.9462,0.9179,0.9318,0.9819,0.0756,127,7,11,123
 tfidf,Random Forest,tuned_train_to_test,0.9254,0.8851,0.9776,0.9291,0.9828,0.0875,117,17,3,131
 tfidf,Random Forest,tuned_refit_trainval_to_test,0.9515,0.9231,0.9851,0.9531,0.9883,0.079,123,11,2,132
@@ -23,6 +26,9 @@ hf,Multinomial NB,tuned_refit_trainval_to_test,0.7612,0.7365,0.8134,0.773,0.796,
 hf,Linear SVM,default_train_to_test,0.8172,0.8102,0.8284,0.8192,0.8965,0.144,108,26,23,111
 hf,Linear SVM,tuned_train_to_test,0.8358,0.8358,0.8358,0.8358,0.8909,0.1311,112,22,22,112
 hf,Linear SVM,tuned_refit_trainval_to_test,0.8396,0.8421,0.8358,0.839,0.8945,0.1265,113,21,22,112
+hf,Decision Tree,default_train_to_test,0.8134,0.8043,0.8284,0.8162,0.8134,0.1866,107,27,23,111
+hf,Decision Tree,tuned_train_to_test,0.8321,0.8156,0.8582,0.8364,0.8714,0.1421,108,26,19,115
+hf,Decision Tree,tuned_refit_trainval_to_test,0.8396,0.8583,0.8134,0.8352,0.8838,0.1333,116,18,25,109
 hf,Random Forest,default_train_to_test,0.8619,0.8593,0.8657,0.8625,0.9349,0.1005,115,19,18,116
 hf,Random Forest,tuned_train_to_test,0.8582,0.8529,0.8657,0.8593,0.9357,0.0999,114,20,18,116
 hf,Random Forest,tuned_refit_trainval_to_test,0.8769,0.8797,0.8731,0.8764,0.9498,0.0919,118,16,17,117
@@ -38,6 +44,9 @@ combined,Multinomial NB,tuned_refit_trainval_to_test,0.9142,0.9051,0.9254,0.9151
 combined,Linear SVM,default_train_to_test,0.9216,0.938,0.903,0.9202,0.9812,0.1087,126,8,13,121
 combined,Linear SVM,tuned_train_to_test,0.9366,0.9398,0.9328,0.9363,0.9874,0.0955,126,8,9,125
 combined,Linear SVM,tuned_refit_trainval_to_test,0.9478,0.9545,0.9403,0.9474,0.9874,0.0909,128,6,8,126
+combined,Decision Tree,default_train_to_test,0.8769,0.8855,0.8657,0.8755,0.8769,0.1231,119,15,18,116
+combined,Decision Tree,tuned_train_to_test,0.8582,0.8478,0.8731,0.8603,0.8772,0.13,113,21,17,117
+combined,Decision Tree,tuned_refit_trainval_to_test,0.8433,0.8651,0.8134,0.8385,0.8444,0.1442,117,17,25,109
 combined,Random Forest,default_train_to_test,0.9179,0.9308,0.903,0.9167,0.9677,0.0786,125,9,13,121
 combined,Random Forest,tuned_train_to_test,0.9366,0.9466,0.9254,0.9358,0.9749,0.0847,127,7,10,124
 combined,Random Forest,tuned_refit_trainval_to_test,0.944,0.9474,0.9403,0.9438,0.9846,0.0774,127,7,8,126

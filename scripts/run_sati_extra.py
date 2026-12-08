@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SATI - การวิเคราะห์เพิ่มเติมตามคอมเมนต์การสอบ proposal
  1) Context (TF-IDF) vs Content (handcrafted 25) vs Context+Content (ต่อเวกเตอร์) - อ.จิ๊ก
- 2) เลือกโมเดลให้เหมาะกับงาน: เทียบ 5 โมเดล + repeated CV หลาย seed - อ.น้ำฝน
+ 2) เลือกโมเดลให้เหมาะกับงาน: เทียบ 6 โมเดล (รวม Decision Tree) + repeated CV หลาย seed - อ.น้ำฝน
  3) Probability -> % ความเสี่ยง -> 3 ระดับ เขียว/เหลือง/แดง (threshold) - อ.แป๊ก/อ.น้ำฝน
  4) จำนวนฟีเจอร์ และ top features ที่อธิบายได้
 """
@@ -20,6 +20,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.preprocessing import MinMaxScaler, StandardScaler
 from sklearn.svm import LinearSVC
+from sklearn.tree import DecisionTreeClassifier
 from xgboost import XGBClassifier
 from pythainlp.tokenize import word_tokenize
 warnings.filterwarnings("ignore")
@@ -44,7 +45,7 @@ ident = lambda x: x
 
 def tfidf(kind):
     return TfidfVectorizer(tokenizer=ident, preprocessor=ident, token_pattern=None, lowercase=False,
-                           ngram_range=(1, 2), min_df=2, max_features=3000 if kind in ("rf", "xgb") else 20000,
+                           ngram_range=(1, 2), min_df=2, max_features=3000 if kind in ("dt", "rf", "xgb") else 20000,
                            sublinear_tf=True)
 
 
@@ -67,6 +68,7 @@ MODELS = {
     "Logistic Regression": ("lr", LogisticRegression(max_iter=3000, C=2, class_weight="balanced")),
     "Multinomial NB": ("nb", MultinomialNB(alpha=0.3)),
     "Linear SVM": ("svm", CalibratedClassifierCV(LinearSVC(C=0.5, class_weight="balanced"), cv=3)),
+    "Decision Tree": ("dt", DecisionTreeClassifier(class_weight="balanced", random_state=42)),
     "Random Forest": ("rf", RandomForestClassifier(n_estimators=200, class_weight="balanced", n_jobs=-1, random_state=42)),
     "XGBoost": ("xgb", XGBClassifier(n_estimators=300, max_depth=6, learning_rate=0.1, eval_metric="logloss", n_jobs=-1, random_state=42)),
 }

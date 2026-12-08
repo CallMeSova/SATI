@@ -2,5 +2,6 @@ accuracy,precision,recall,f1,feat_set,model,TN,FP,FN,TP
 0.9328,0.9203,0.9478,0.9338,tfidf,Logistic Regression,123,11,7,127
 0.9067,0.8921,0.9254,0.9084,tfidf,Multinomial NB,119,15,10,124
 0.9478,0.9412,0.9552,0.9481,tfidf,Linear SVM,126,8,6,128
+0.8545,0.8519,0.8582,0.855,tfidf,Decision Tree,114,20,19,115
 0.9254,0.9254,0.9254,0.9254,tfidf,Random Forest,124,10,10,124
 0.9104,0.9167,0.903,0.9098,tfidf,XGBoost,123,11,13,121
