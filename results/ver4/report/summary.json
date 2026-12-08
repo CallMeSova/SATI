@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-08T21:04:58",
+  "run": "ver4",
+  "baseline": "ver3",
+  "scope": "real_only",
+  "feature_sets": [
+    "combined"
+  ],
+  "dataset": {
+    "file": "dataset/ver4/v4_balanced.csv",
+    "n_total": 2196,
+    "n_normal": 1098,
+    "n_scam": 1098,
+    "scam_pct": 50.0,
+    "is_balanced_50_50": true,
+    "n_real": 1584,
+    "n_real_normal": 792,
+    "n_real_scam": 792,
+    "n_aug": 612,
+    "n_groups": 1452,
+    "n_tfidf": 7174,
+    "n_hf": 25,
+    "splits": {
+      "train": {
+        "n": 1642,
+        "normal": 821,
+        "scam": 821,
+        "real_only": false
+      },
+      "val": {
+        "n": 238,
+        "normal": 119,
+        "scam": 119,
+        "real_only": true
+      },
+      "test": {
+        "n": 316,
+        "normal": 158,
+        "scam": 158,
+        "real_only": true
+      }
+    }
+  },
+  "baseline_dataset": {
+    "file": "dataset/ver3/v3_ml.csv",
+    "n_total": 2046,
+    "n_normal": 1023,
+    "n_scam": 1023,
+    "scam_pct": 50.0,
+    "is_balanced_50_50": true,
+    "n_real": 1340,
+    "n_real_normal": 670,
+    "n_real_scam": 670,
+    "n_aug": 706,
+    "n_groups": 1272,
+    "n_tfidf": 6422,
+    "n_hf": 25,
+    "splits": {
+      "train": {
+        "n": 1578,
+        "normal": 789,
+        "scam": 789,
+        "real_only": false
+      },
+      "val": {
+        "n": 200,
+        "normal": 100,
+        "scam": 100,
+        "real_only": true
+      },
+      "test": {
+        "n": 268,
+        "normal": 134,
+        "scam": 134,
+        "real_only": true
+      }
+    }
+  },
+  "auto_summary": [
+    {
+      "tag": "ภาพรวมเทียบ Baseline",
+      "tone": "good",
+      "text": "ver.4 เทียบ ver.3: 5-Fold F1 ชนะ 5/5 · 3-Seed F1 ชนะ 5/5 · AUC ดีขึ้น 5/5 · Brier ดีขึ้น 5/5 · Hold-out ชนะ 4/5"
+    },
+    {
+      "tag": "โมเดลแนะนำ",
+      "tone": "good",
+      "text": "โมเดลแนะนำ (Combined): XGBoost (5-Fold F1 = 94.38% ± 1.07%, Brier 0.0480, AUC 0.9799) · นิ่งสุด: Linear SVM (SD ±0.67%)"
+    },
+    {
+      "tag": "จุดที่ต้องจับตา",
+      "tone": "warn",
+      "text": "จุดที่ลดลง: Hold-out Combined/Multinomial NB (-0.85%) · แหล่งข้อมูลที่แม่นต่ำสุด: public_github (92.83%, n=795)"
+    }
+  ],
+  "leaderboard": [
+    {
+      "feat_set": "combined",
+      "model": "XGBoost",
+      "cv5_acc": 0.9431,
+      "cv5_prec": 0.9382,
+      "cv5_rec": 0.9495,
+      "cv5_f1": 0.9438,
+      "cv5_f1_std": 0.0107,
+      "base_cv5_f1": 0.9381,
+      "delta_cv5_f1": 0.0057,
+      "ex3_f1": 0.9419,
+      "ex3_f1_std": 0.016,
+      "ex3_auc": 0.9799,
+      "ex3_brier": 0.048,
+      "delta_ex3_f1": 0.0085,
+      "delta_ex3_auc": 0.0026,
+      "delta_ex3_brier": -0.004,
+      "ho_f1": 0.9295,
+      "ho_acc": 0.9304,
+      "ho_fp": 9,
+      "ho_fn": 13,
+      "delta_ho_f1": 0.0258
+    },
+    {
+      "feat_set": "combined",
+      "model": "Linear SVM",
+      "cv5_acc": 0.9432,
+      "cv5_prec": 0.9378,
+      "cv5_rec": 0.9495,
+      "cv5_f1": 0.9435,
+      "cv5_f1_std": 0.0067,
+      "base_cv5_f1": 0.9377,
+      "delta_cv5_f1": 0.0058,
+      "ex3_f1": 0.9365,
+      "ex3_f1_std": 0.0105,
+      "ex3_auc": 0.9814,
+      "ex3_brier": 0.0482,
+      "delta_ex3_f1": 0.0053,
+      "delta_ex3_auc": 0.0037,
+      "delta_ex3_brier": -0.0054,
+      "ho_f1": 0.9438,
+      "ho_acc": 0.943,
+      "ho_fp": 11,
+      "ho_fn": 7,
+      "delta_ho_f1": 0.0236
+    },
+    {
+      "feat_set": "combined",
+      "model": "Multinomial NB",
+      "cv5_acc": 0.9362,
+      "cv5_prec": 0.917,
+      "cv5_rec": 0.9609,
+      "cv5_f1": 0.9382,
+      "cv5_f1_std": 0.0158,
+      "base_cv5_f1": 0.9229,
+      "delta_cv5_f1": 0.0153,
+      "ex3_f1": 0.9391,
+      "ex3_f1_std": 0.0122,
+      "ex3_auc": 0.9832,
+      "ex3_brier": 0.0495,
+      "delta_ex3_f1": 0.0131,
+      "delta_ex3_auc": 0.0034,
+      "delta_ex3_brier": -0.0066,
+      "ho_f1": 0.9157,
+      "ho_acc": 0.9114,
+      "ho_fp": 22,
+      "ho_fn": 6,
+      "delta_ho_f1": -0.0085
+    },
+    {
+      "feat_set": "combined",
+      "model": "Random Forest",
+      "cv5_acc": 0.9361,
+      "cv5_prec": 0.9302,
+      "cv5_rec": 0.9446,
+      "cv5_f1": 0.9371,
+      "cv5_f1_std": 0.0172,
+      "base_cv5_f1": 0.9353,
+      "delta_cv5_f1": 0.0018,
+      "ex3_f1": 0.9398,
+      "ex3_f1_std": 0.014,
+      "ex3_auc": 0.9835,
+      "ex3_brier": 0.0588,
+      "delta_ex3_f1": 0.0079,
+      "delta_ex3_auc": 0.0034,
+      "delta_ex3_brier": -0.0049,
+      "ho_f1": 0.9434,
+      "ho_acc": 0.943,
+      "ho_fp": 10,
+      "ho_fn": 8,
+      "delta_ho_f1": 0.0343
+    },
+    {
+      "feat_set": "combined",
+      "model": "Logistic Regression",
+      "cv5_acc": 0.9211,
+      "cv5_prec": 0.9191,
+      "cv5_rec": 0.9245,
+      "cv5_f1": 0.9213,
+      "cv5_f1_std": 0.0086,
+      "base_cv5_f1": 0.916,
+      "delta_cv5_f1": 0.0053,
+      "ex3_f1": 0.9247,
+      "ex3_f1_std": 0.0112,
+      "ex3_auc": 0.9769,
+      "ex3_brier": 0.0565,
+      "delta_ex3_f1": 0.0113,
+      "delta_ex3_auc": 0.004,
+      "delta_ex3_brier": -0.0055,
+      "ho_f1": 0.9068,
+      "ho_acc": 0.9051,
+      "ho_fp": 18,
+      "ho_fn": 12,
+      "delta_ho_f1": 0.0171
+    }
+  ],
+  "val_tuned_refit": [],
+  "charts": [
+    {
+      "key": "cv5_f1",
+      "title": "1. จัดอันดับโมเดล 5-Fold CV (F1 ± SD)",
+      "filename": "ver4_vs_ver3__cv5_f1_by_model.png"
+    },
+    {
+      "key": "dumbbell_3seeds",
+      "title": "2. เปรียบเทียบ 3 Seeds × 5 Folds (F1 / AUC / Brier)",
+      "filename": "ver4_vs_ver3__dumbbell_f1_auc_brier.png"
+    },
+    {
+      "key": "holdout_cm",
+      "title": "3. ผล Hold-out Test และ Confusion Matrix",
+      "filename": "ver4_vs_ver3__holdout_cm_and_f1.png"
+    },
+    {
+      "key": "calibration_risk",
+      "title": "4. Calibration และเกณฑ์ความเสี่ยง 3 สี",
+      "filename": "ver4_vs_ver3__calibration_and_risk_bands.png"
+    },
+    {
+      "key": "per_source",
+      "title": "5. ความแม่นยำรายแหล่งข้อมูล",
+      "filename": "ver4_vs_ver3__per_source_accuracy.png"
+    }
+  ]
+}

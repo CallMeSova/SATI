@@ -18,6 +18,8 @@ SATI - Stratified Group 5-Fold Cross-Validation บน sati_dataset_ml_ready_v2.
 """
 import argparse
 import re
+import subprocess
+import sys
 import warnings
 from pathlib import Path
 
@@ -126,6 +128,8 @@ def main():
     ap.add_argument("--feat_sets", default="tfidf,hf,combined",
                     help="รันทีละชุดได้ เช่น --feat_sets combined (ผลจะถูกบันทึกแยกไฟล์ แล้วใช้ --aggregate รวม)")
     ap.add_argument("--aggregate", action="store_true", help="รวมผลจากไฟล์ที่บันทึกไว้เป็นตารางสรุป")
+    ap.add_argument("--report", action="store_true", help="สร้างรายงานมาตรฐาน (report.html/pdf + charts) ต่อท้ายทันที")
+    ap.add_argument("--base", default="auto", help="baseline สำหรับ --report (เช่น ver3 | auto | none)")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(exist_ok=True, parents=True)
@@ -155,6 +159,10 @@ def main():
                                      recall_scam=recall_score(g.label, g.pred, zero_division=0)))).round(4)
         by_src.to_csv(out / "per_source_best.csv")
         print("best combined (real_only):", best.model); print(cm); print(by_src)
+        if args.report:
+            ver_name = out.resolve().parent.name
+            subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).parent / "make_report.py"),
+                            "--run", ver_name, "--base", args.base, "--cv-dir", out.name, "--data", args.data], check=True)
         return
 
     df["text_prep"] = df["text_masked"].map(prep)

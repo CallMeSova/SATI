@@ -230,6 +230,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="dataset/ver3/v3_ml.csv")
     ap.add_argument("--out", default="results/ver3/val_tuned")
+    ap.add_argument("--report", action="store_true", help="สร้างรายงานมาตรฐาน (report.html/pdf + charts) ต่อท้ายทันที")
+    ap.add_argument("--base", default="auto", help="baseline สำหรับ --report (เช่น ver3 | auto | none)")
     args = ap.parse_args()
 
     out = Path(args.out)
@@ -460,6 +462,11 @@ def main():
     print("\n--- 3-COLOR RISK BANDS (0.20 / 0.80) ---")
     print(risk_df[(risk_df.green_below == 0.2) & (risk_df.red_from == 0.8)].to_string(index=False))
     print(f"\nDone in {time.time() - t0:.1f}s -> saved to {out}")
+    if args.report:
+        import subprocess
+        ver_name = out.resolve().parent.name
+        subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).parent / "make_report.py"),
+                        "--run", ver_name, "--base", args.base, "--tuned-dir", out.name, "--data", args.data], check=True)
 
 
 if __name__ == "__main__":

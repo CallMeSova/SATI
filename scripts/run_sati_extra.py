@@ -31,6 +31,8 @@ from run_sati_cv import prep
 ap = argparse.ArgumentParser()
 ap.add_argument("--data", default="dataset/ver3/v3_ml.csv")
 ap.add_argument("--out", default="results/ver3/cv_3seeds_extra")
+ap.add_argument("--report", action="store_true", help="สร้างรายงานมาตรฐาน (report.html/pdf + charts) ต่อท้ายทันที")
+ap.add_argument("--base", default="auto", help="baseline สำหรับ --report (เช่น ver3 | auto | none)")
 args = ap.parse_args()
 
 OUT = Path(args.out); OUT.mkdir(exist_ok=True, parents=True)
@@ -136,3 +138,8 @@ pd.concat([co.head(15), co.tail(15)]).to_csv(OUT / "top_features_lr.csv")
 json.dump(dict(n_tfidf=len(v.get_feature_names_out()), n_hf=len(hf_cols), n_rows=len(df), n_real=int(real.sum()),
                n_groups=int(df.group_id.nunique()), scam_pct=round(100 * y.mean(), 1)), open(OUT / "meta.json", "w"))
 print(co.head(10)); print(co.tail(10))
+if args.report:
+    import subprocess
+    ver_name = OUT.resolve().parent.name
+    subprocess.run([sys.executable, "-X", "utf8", str(Path(__file__).parent / "make_report.py"),
+                    "--run", ver_name, "--base", args.base, "--extra-dir", OUT.name, "--data", args.data], check=True)
